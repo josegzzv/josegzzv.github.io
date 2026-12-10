@@ -6,14 +6,13 @@ from data import CV
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "cv"
-BREAK_AT = {"en": 2, "es": 1}  # job index that starts page 2
 PHOTO = ROOT / "assets" / "img" / "bioPic1.jpg"
 
 CSS = """
-@page { size: Letter; margin: 0; }
+@page { size: Letter; margin: 0.5in 0 0.6in; }
 * { box-sizing: border-box; }
 body { font-family: "Helvetica Neue", Arial, sans-serif; color:#1f2937; margin:0; font-size:9.6pt; line-height:1.38; }
-.page { padding: 0.55in 0.6in 0.5in; }
+.page { padding: 0 0.6in; }
 header { display:flex; gap:18px; align-items:center; border-bottom:2px solid #0f3d5e; padding-bottom:12px; margin-bottom:12px; }
 header img { width:86px; height:86px; border-radius:50%; object-fit:cover; border:2px solid #0f3d5e; }
 h1 { margin:0; font-size:21pt; color:#0f3d5e; letter-spacing:.2px; }
@@ -39,8 +38,12 @@ li { margin-bottom:2px; }
 .edu b { color:#111827; }
 .edu small { color:#6b7280; }
 .tags span { display:inline-block; background:#eef2f7; border-radius:3px; padding:1px 6px; margin:0 4px 4px 0; font-size:8.4pt; }
-footer { position:fixed; bottom:0.3in; left:0.6in; right:0.6in; font-size:7.6pt; color:#9ca3af; display:flex; justify-content:space-between; }
-.break { page-break-before: always; padding-top:0.55in; }
+.job-h { break-after: avoid; }
+.meta { font-size:8.4pt; color:#6b7280; margin:0 0 2px; break-after: avoid; }
+.scope { break-inside: avoid; }
+.sub { font-weight:600; color:#374151; margin:3px 0 1px; break-after: avoid; }
+h2 { break-after: avoid; }
+li { break-inside: avoid; }
 """
 
 def org_html(j):
@@ -49,15 +52,19 @@ def org_html(j):
 def render(lang):
     d = CV[lang]
     photo = base64.b64encode(PHOTO.read_bytes()).decode()
-    jobs = "".join(
-        f'<div class="job{" break" if i==BREAK_AT[lang] else ""}"><div class="job-h"><div><b>{j["title"]}</b>{org_html(j)}</div><span class="dates">{j["dates"]}</span></div>'
-        + (f'<p class="scope">{j["scope"]}</p>' if j.get("scope") else "")
-        + ("<ul>" + "".join(f"<li>{b}</li>" for b in j.get("bullets", [])) + "</ul>" if j.get("bullets") else "")
-        + "</div>"
-        for i,j in enumerate(d["jobs"]))
-    v = d["volunteer"]
-    vol = (f'<div class="job"><div class="job-h"><div><b>{v["title"]}</b>{org_html(v)}</div><span class="dates">{v["dates"]}</span></div>'
-           f'<p class="scope">{v["scope"]}</p></div>')
+    def job(j):
+        h = (f'<div class="job"><div class="job-h"><div><b>{j["title"]}</b>{org_html(j)}</div><span class="dates">{j["dates"]}</span></div>'
+             + (f'<p class="meta">{j["meta"]}</p>' if j.get("meta") else "")
+             + (f'<p class="scope">{j["scope"]}</p>' if j.get("scope") else ""))
+        if j.get("bullets"):
+            h += "<ul>" + "".join(f"<li>{b}</li>" for b in j["bullets"]) + "</ul>"
+        if j.get("ach"):
+            h += f'<p class="sub">{d["h_ach"]}</p><ul>' + "".join(f"<li><b>{a}:</b> {b}</li>" for a, b in j["ach"]) + "</ul>"
+        if j.get("resp"):
+            h += f'<p class="sub">{d["h_resp"]}</p><ul>' + "".join(f"<li>{r}</li>" for r in j["resp"]) + "</ul>"
+        return h + "</div>"
+    jobs = "".join(job(j) for j in d["jobs"])
+    vol = job(d["volunteer"])
     edu = "".join(f'<div><b>{e[0]}</b><br>{e[1]} <small>· {e[2]}</small></div>' for e in d["education"])
     exe = "".join(f'<div><b>{e[0]}</b><br>{e[1]} <small>· {e[2]}</small></div>' for e in d["exec_ed"])
     kpis = "".join(f'<div class="kpi"><b>{k[0]}</b><span>{k[1]}</span></div>' for k in d["kpis"])
@@ -76,7 +83,6 @@ def render(lang):
 <h2>{d["h_edu"]}</h2><div class="two"><div class="edu">{edu}</div><div class="edu"><p><b>{d["h_exec"]}</b></p>{exe}
 <p style="margin-top:6px"><b>{d["h_lang"]}:</b> {d["languages"]}</p><p><b>{d["h_pub"]}:</b> {d["publication"]}</p></div></div>
 </div>
-<footer><span>{d["name"]} · {d["headline_short"]}</span><span>{d["updated"]}</span></footer>
 </body></html>"""
 
 async def main():
@@ -87,7 +93,11 @@ async def main():
         for lang in ("en", "es"):
             await pg.set_content(render(lang))
             path = OUT / f"CV-Jose-Antonio-Gonzalez-Villalon-{lang.upper()}.pdf"
-            await pg.pdf(path=str(path), format="Letter", print_background=True, prefer_css_page_size=True)
+            d = CV[lang]
+            foot = (f'<div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;color:#9ca3af;padding:0 0.6in;display:flex;justify-content:space-between">'
+                    f'<span>{d["name"]} · {d["headline_short"]}</span><span>{d["updated"]} · <span class="pageNumber"></span>/<span class="totalPages"></span></span></div>')
+            await pg.pdf(path=str(path), format="Letter", print_background=True, prefer_css_page_size=True,
+                         display_header_footer=True, header_template="<span></span>", footer_template=foot)
             print("wrote", path)
         await b.close()
 
