@@ -6,6 +6,7 @@ from data import CV
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "cv"
+BREAK_AT = {"en": 2, "es": 1}  # job index that starts page 2
 PHOTO = ROOT / "assets" / "img" / "bioPic1.jpg"
 
 CSS = """
@@ -42,15 +43,21 @@ footer { position:fixed; bottom:0.3in; left:0.6in; right:0.6in; font-size:7.6pt;
 .break { page-break-before: always; padding-top:0.55in; }
 """
 
+def org_html(j):
+    return f' · <span class="org">{j["org"]}</span>' if j.get("org") else ""
+
 def render(lang):
     d = CV[lang]
     photo = base64.b64encode(PHOTO.read_bytes()).decode()
     jobs = "".join(
-        f'<div class="job{" break" if i==4 else ""}"><div class="job-h"><div><b>{j["title"]}</b> · <span class="org">{j["org"]}</span></div><span class="dates">{j["dates"]}</span></div>'
+        f'<div class="job{" break" if i==BREAK_AT[lang] else ""}"><div class="job-h"><div><b>{j["title"]}</b>{org_html(j)}</div><span class="dates">{j["dates"]}</span></div>'
         + (f'<p class="scope">{j["scope"]}</p>' if j.get("scope") else "")
         + ("<ul>" + "".join(f"<li>{b}</li>" for b in j.get("bullets", [])) + "</ul>" if j.get("bullets") else "")
         + "</div>"
         for i,j in enumerate(d["jobs"]))
+    v = d["volunteer"]
+    vol = (f'<div class="job"><div class="job-h"><div><b>{v["title"]}</b>{org_html(v)}</div><span class="dates">{v["dates"]}</span></div>'
+           f'<p class="scope">{v["scope"]}</p></div>')
     edu = "".join(f'<div><b>{e[0]}</b><br>{e[1]} <small>· {e[2]}</small></div>' for e in d["education"])
     exe = "".join(f'<div><b>{e[0]}</b><br>{e[1]} <small>· {e[2]}</small></div>' for e in d["exec_ed"])
     kpis = "".join(f'<div class="kpi"><b>{k[0]}</b><span>{k[1]}</span></div>' for k in d["kpis"])
@@ -65,6 +72,7 @@ def render(lang):
 <div class="kpis">{kpis}</div>
 <h2>{d["h_comp"]}</h2><div class="tags">{comp}</div>
 <h2>{d["h_exp"]}</h2>{jobs}
+<h2>{d["h_vol"]}</h2>{vol}
 <h2>{d["h_edu"]}</h2><div class="two"><div class="edu">{edu}</div><div class="edu"><p><b>{d["h_exec"]}</b></p>{exe}
 <p style="margin-top:6px"><b>{d["h_lang"]}:</b> {d["languages"]}</p><p><b>{d["h_pub"]}:</b> {d["publication"]}</p></div></div>
 </div>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Device Interconnection">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1f3a"/><stop offset="1" stop-color="#00a3c4"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".08"/></pattern></defs>
+<rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#grid)"/>
+<circle cx="520" cy="80" r="140" fill="#fff" fill-opacity=".06"/>
+<g stroke="#fff" stroke-width="3" stroke-opacity=".75" fill="none"><path d="M470 95 L400 170 M470 95 L540 170 M400 170 L370 240 M400 170 L430 240 M540 170 L510 240 M540 170 L570 240"/></g>
+<g fill="#fff"><rect x="445" y="78" width="50" height="34" rx="6"/><rect x="378" y="156" width="44" height="28" rx="5" fill-opacity=".9"/><rect x="518" y="156" width="44" height="28" rx="5" fill-opacity=".9"/><circle cx="370" cy="244" r="10" fill-opacity=".8"/><circle cx="430" cy="244" r="10" fill-opacity=".8"/><circle cx="510" cy="244" r="10" fill-opacity=".8"/><circle cx="570" cy="244" r="10" fill-opacity=".8"/></g>
+<text x="40" y="70" font-size="14" font-weight="600" letter-spacing="3" fill="#fff" fill-opacity=".8" font-family="Poppins,Helvetica,Arial,sans-serif">TC2006B · TECNOLÓGICO DE MONTERREY</text>
+<text x="40" y="125" font-size="30" font-weight="700" fill="#fff" font-family="Poppins,Helvetica,Arial,sans-serif">Device</text>
+<text x="40" y="162" font-size="30" font-weight="700" fill="#fff" font-family="Poppins,Helvetica,Arial,sans-serif">Interconnection</text>
+<text x="40" y="330" font-size="56" font-weight="700" fill="#fff" font-family="Poppins,Helvetica,Arial,sans-serif">CCNA</text>
+<text x="40" y="360" font-size="15" fill="#fff" fill-opacity=".85" font-family="Poppins,Helvetica,Arial,sans-serif">Subnetting · VLSM · DHCP · WLAN · TCP / UDP</text>
+</svg>
