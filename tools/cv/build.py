@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds assets/cv/CV-Jose-Antonio-Gonzalez-Villalon-{EN,ES}.pdf from tools/cv/data.py via Chromium (Playwright)."""
+"""Builds assets/cv/CV-Jose-Antonio-Gonzalez-Villalon-EN.pdf from tools/cv/data.py via Chromium (Playwright)."""
 import asyncio, base64, pathlib
 from playwright.async_api import async_playwright
 from data import CV
@@ -90,7 +90,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         pg = await b.new_page()
-        for lang in ("en", "es"):
+        for lang in ("en",):  # English-only CV (ES data kept in data.py for reference)
             await pg.set_content(render(lang))
             path = OUT / f"CV-Jose-Antonio-Gonzalez-Villalon-{lang.upper()}.pdf"
             d = CV[lang]
