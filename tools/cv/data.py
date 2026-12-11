@@ -14,7 +14,7 @@ EN = dict(
              "Project Leader Team of a global SAP S/4HANA Private Edition program. Focus on IT governance, enterprise architecture, "
              "Data & AI strategy and measurable business results. Software-architect background and postgraduate specialization in "
              "AI/ML let me engage engineering teams and vendors as a peer. Adjunct Professor at Tecnológico de Monterrey. "
-             "Available for CIO, IT Director or Director of Technology & Applications roles."),
+             "What I bring to a CIO / Senior IT Manager role: an IT function run like a business — governed, secure, cost-efficient and measured by outcomes."),
     kpis=[("−10%", "IT operating costs"), ("99.99%", "systems availability"), ("−61%", "Concur contract, same scope"), ("6", "countries · Teamcenter PLM rollout")],
     competencies=["IT Strategy & Governance", "Digital Transformation", "Enterprise Architecture", "SAP S/4HANA (SAP Activate)",
                   "Data, BI & AI Strategy", "Cybersecurity & Compliance (OWASP, PCI-awareness, SAT/PAC)", "Vendor & Contract Management",
@@ -62,7 +62,7 @@ ES = dict(
              "asiento en el Project Leader Team de un programa global de SAP S/4HANA Private Edition. Enfoque en gobierno de TI, "
              "arquitectura empresarial, estrategia de Datos e IA y resultados de negocio medibles. Formación de arquitecto de software y "
              "especialización de posgrado en AI/ML que me permiten dialogar de igual a igual con ingeniería y proveedores. Profesor de "
-             "Cátedra en el Tecnológico de Monterrey. Disponible para roles de CIO, Director de TI o Director de Tecnología y Aplicaciones."),
+             "Cátedra en el Tecnológico de Monterrey. Lo que aporto como CIO / Senior IT Manager: una función de TI gestionada como un negocio — gobernada, segura, eficiente en costos y medida por resultados."),
     kpis=[("−10%", "costos operativos de TI"), ("99.99%", "disponibilidad de sistemas"), ("−61%", "contrato Concur, mismo alcance"), ("6", "países · despliegue PLM Teamcenter")],
     competencies=["Estrategia y Gobierno de TI", "Transformación Digital", "Arquitectura Empresarial", "SAP S/4HANA (SAP Activate)",
                   "Estrategia de Datos, BI e IA", "Ciberseguridad y Cumplimiento (OWASP, PCI-awareness, SAT/PAC)", "Gestión de Proveedores y Contratos",
